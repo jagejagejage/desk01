@@ -1,0 +1,14 @@
+[Unit]
+Description=DESK01 Focus Timer
+After=local-fs.target
+StartLimitIntervalSec=0
+
+[Service]
+User=YOUR_USERNAME
+WorkingDirectory=/home/YOUR_USERNAME/desk01
+ExecStart=/home/YOUR_USERNAME/desk01/.venv/bin/python -u /home/YOUR_USERNAME/desk01/timer.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
